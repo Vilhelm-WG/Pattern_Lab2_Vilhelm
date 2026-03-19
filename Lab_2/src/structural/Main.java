@@ -3,6 +3,7 @@ package structural;
 // Імпортуємо наші класи з підпакетів
 import structural.adapter.SynthAdapter;
 import structural.adapter.ThirdPartySynth;
+import structural.bridge.*;
 import structural.composite.Note;
 import structural.composite.Playable;
 import structural.composite.Scale;
@@ -109,7 +110,22 @@ public class Main {
         System.out.println("\nКлієнт натискає 'Play' для тієї ж ноти ще раз:");
         proxyDo.play(); // Завантаження більше не буде, файл вже кешовано в пам'яті завдяки проксі!
 
+        System.out.println("\n=== 7. Патерн Bridge (Міст) ===");
 
+        // 1. Створюємо наші інструменти
+        Instrument myPiano = new Piano();
+        Instrument myViolin = new Violin();
+
+        // 2. Створюємо мелодію і передаємо їй Піаніно через конструктор
+        Melody myArpeggio = new Arpeggio(myPiano, "До", "Мі", "Соль", "До (октава)");
+
+        System.out.println("Виступ 1:");
+        myArpeggio.playMelody();
+
+        // 3. А тепер магія Моста: міняємо інструмент на льоту, не змінюючи саму мелодію!
+        System.out.println("\nВиступ 2 (зміна інструменту):");
+        myArpeggio.setInstrument(myViolin);
+        myArpeggio.playMelody();
 
         System.out.println("\n=== Мікс патернів: Гамма з альтерованими нотами ===");
         Scale customScale = new Scale("Фрагмент з дієзами");

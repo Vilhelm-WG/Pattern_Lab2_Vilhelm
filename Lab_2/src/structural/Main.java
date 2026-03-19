@@ -2,6 +2,7 @@ package structural;
 
 // Імпортуємо наші класи з підпакетів
 import structural.adapter.SynthAdapter;
+import structural.adapter.ThirdPartySynth;
 import structural.composite.Note;
 import structural.composite.Playable;
 import structural.composite.Scale;
@@ -9,6 +10,7 @@ import structural.decorator.FlatDecorator;
 import structural.decorator.SharpDecorator;
 import structural.facade.ScaleMakerFacade;
 import structural.flyweight.NoteFactory;
+import structural.proxy.AudioNoteProxy;
 
 public class Main {
     public static void main(String[] args) {
@@ -88,6 +90,26 @@ public class Main {
 
         adaptedLa.play(); // Виведе частоту 440.0 Hz
         adaptedDo.play(); // Виведе частоту 261.63 Hz
+
+
+        System.out.println("\n=== 6. Патерн Proxy (Замісник) ===");
+
+        // 1. Створюємо список нот через Проксі.
+        // Це відбувається миттєво, завантаження великих файлів не стартує!
+        Playable proxyDo = new AudioNoteProxy("do_studio_grand_piano.wav");
+        Playable proxyRe = new AudioNoteProxy("re_studio_grand_piano.wav");
+
+        System.out.println("--- Проксі-об'єкти успішно створені. Оперативну пам'ять не витрачено. ---");
+
+        // 2. Тепер клієнт реально просить заграти ноту "До"
+        System.out.println("\nКлієнт натискає кнопку 'Play' для першої ноти:");
+        proxyDo.play(); // Тільки зараз піде завантаження з диска!
+
+        // 3. Просимо заграти ноту "До" ЩЕ РАЗ
+        System.out.println("\nКлієнт натискає 'Play' для тієї ж ноти ще раз:");
+        proxyDo.play(); // Завантаження більше не буде, файл вже кешовано в пам'яті завдяки проксі!
+
+
 
         System.out.println("\n=== Мікс патернів: Гамма з альтерованими нотами ===");
         Scale customScale = new Scale("Фрагмент з дієзами");

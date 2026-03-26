@@ -6,7 +6,7 @@ import structural.adapter.ThirdPartySynth;
 import structural.bridge.*;
 import structural.composite.Note;
 import structural.composite.Playable;
-import structural.composite.Scale;
+import structural.composite.Accord;
 import structural.decorator.FlatDecorator;
 import structural.decorator.SharpDecorator;
 import structural.facade.ScaleMakerFacade;
@@ -23,7 +23,7 @@ public class Main {
         Playable solNote = new Note("Соль (G)");
 
         // Збираємо їх у мажорний акорд
-        Scale cMajorChord = new Scale("Акорд До-мажор (C Major)");
+        Accord cMajorChord = new Accord("Акорд До-мажор (C Major)");
         cMajorChord.addNote(doNote);
         cMajorChord.addNote(miNote);
         cMajorChord.addNote(solNote);
@@ -128,10 +128,10 @@ public class Main {
         myArpeggio.playMelody();
 
         System.out.println("\n=== Мікс патернів: Гамма з альтерованими нотами ===");
-        Scale customScale = new Scale("Фрагмент з дієзами");
-        customScale.addNote(doNote);
-        customScale.addNote(new SharpDecorator(doNote)); // До-дієз
-        customScale.addNote(reNote);
-        customScale.play();
+        Accord customAccord = new Accord("Фрагмент з дієзами");
+        customAccord.addNote(doNote);
+        customAccord.addNote(new SharpDecorator(doNote)); // До-дієз
+        customAccord.addNote(reNote);
+        customAccord.play();
     }
 }

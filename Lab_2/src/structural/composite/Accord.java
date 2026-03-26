@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 // Гамма або Акорд (Композит, який містить інші ноти)
-public class Scale implements Playable {
+public class Accord implements Playable {
     private String scaleName;
     private List<Playable> notes = new ArrayList<>();
 
-    public Scale(String scaleName) {
+    public Accord(String scaleName) {
         this.scaleName = scaleName;
     }
 

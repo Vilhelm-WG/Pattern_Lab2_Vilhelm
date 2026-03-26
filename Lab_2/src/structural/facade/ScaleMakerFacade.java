@@ -3,14 +3,14 @@ package structural.facade;
 // Імпортуємо всі потрібні деталі з інших пакунків
 import structural.composite.Note;
 import structural.composite.Playable;
-import structural.composite.Scale;
+import structural.composite.Accord;
 import structural.decorator.FlatDecorator;
 
 public class ScaleMakerFacade {
 
     // Метод 1: Створення простої мажорної гами
     public Playable makeCMajorScale() {
-        Scale cMajor = new Scale("Гамма До-мажор (C Major)");
+        Accord cMajor = new Accord("Гамма До-мажор (C Major)");
         cMajor.addNote(new Note("До (C)"));
         cMajor.addNote(new Note("Ре (D)"));
         cMajor.addNote(new Note("Мі (E)"));
@@ -22,7 +22,7 @@ public class ScaleMakerFacade {
         return cMajor;
     }
     public Playable makeCMinorScale() {
-        Scale cMinor = new Scale("Гамма натуральний До-мінор (C Minor)");
+        Accord cMinor = new Accord("Гамма натуральний До-мінор (C Minor)");
         cMinor.addNote(new Note("До (C)"));
         cMinor.addNote(new Note("Ре (D)"));
 

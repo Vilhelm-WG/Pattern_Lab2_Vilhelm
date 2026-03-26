@@ -74,7 +74,7 @@ public class Main {
         OrchestraConductor conductor = new OrchestraConductor();
         Violinist violinist1 = new Violinist(conductor);
         Pianist pianist1 = new Pianist(conductor);
-        conductor.setMusicians(violinist1, pianist1);
+        conductor.setMusicians(violinist1, pianist1);//
         violinist1.startPlaying(); // Скрипаль каже, що готовий, а диригент керує рештою
 
         System.out.println("\n=== 9. Chain of Responsibility (Ланцюжок) ===");
